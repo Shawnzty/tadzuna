@@ -1,20 +1,21 @@
+import { useTranslations } from 'next-intl';
 import type { ModelTypeBadge } from '@tadzuna/shared';
 
-const BADGE_CONFIG: Record<ModelTypeBadge, { label: string; icon: string }> = {
-  vision: { label: 'Vision', icon: '👁' },
-  tools: { label: 'Tools', icon: '🔧' },
-  thinking: { label: 'Thinking', icon: '💭' },
-  audio: { label: 'Audio', icon: '🎵' },
+const BADGE_ICONS: Record<ModelTypeBadge, string> = {
+  vision: '👁',
+  tools: '🔧',
+  thinking: '💭',
+  audio: '🎵',
 };
 
 export function Badge({ type }: { type: ModelTypeBadge }) {
-  const config = BADGE_CONFIG[type];
+  const t = useTranslations('common.badges');
 
   return (
     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg
       bg-gray-100 dark:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300">
-      <span className="text-[11px]">{config.icon}</span>
-      {config.label}
+      <span className="text-[11px]">{BADGE_ICONS[type]}</span>
+      {t(type)}
     </span>
   );
 }

@@ -1,6 +1,9 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import type { GpuProfile } from '@tadzuna/shared';
+
+const TIERS: GpuProfile['tier'][] = ['consumer', 'professional', 'datacenter'];
 
 interface GpuSelectorProps {
   gpus: GpuProfile[];
@@ -9,9 +12,7 @@ interface GpuSelectorProps {
 }
 
 export function GpuSelector({ gpus, selectedGpuId, onGpuChange }: GpuSelectorProps) {
-  const consumerGpus = gpus.filter((g) => g.tier === 'consumer');
-  const professionalGpus = gpus.filter((g) => g.tier === 'professional');
-  const datacenterGpus = gpus.filter((g) => g.tier === 'datacenter');
+  const t = useTranslations('common');
 
   return (
     <div>
@@ -19,7 +20,7 @@ export function GpuSelector({ gpus, selectedGpuId, onGpuChange }: GpuSelectorPro
         htmlFor="gpu-select"
         className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider"
       >
-        GPU
+        {t('gpu')}
       </label>
       <select
         id="gpu-select"
@@ -31,30 +32,20 @@ export function GpuSelector({ gpus, selectedGpuId, onGpuChange }: GpuSelectorPro
           focus:outline-none focus:ring-2 focus:ring-leather/40 focus:border-leather
           transition-all duration-150"
       >
-        <option value="">Select GPU</option>
-        <optgroup label="Consumer">
-          {consumerGpus.map((g) => (
-            <option key={g.id} value={g.id}>
-              {g.name}
-            </option>
-          ))}
-        </optgroup>
-        {professionalGpus.length > 0 && (
-          <optgroup label="Professional">
-            {professionalGpus.map((g) => (
-              <option key={g.id} value={g.id}>
-                {g.name}
-              </option>
-            ))}
-          </optgroup>
-        )}
-        <optgroup label="Datacenter">
-          {datacenterGpus.map((g) => (
-            <option key={g.id} value={g.id}>
-              {g.name}
-            </option>
-          ))}
-        </optgroup>
+        <option value="">{t('selectGpu')}</option>
+        {TIERS.map((tier) => {
+          const tierGpus = gpus.filter((g) => g.tier === tier);
+          if (tierGpus.length === 0) return null;
+          return (
+            <optgroup key={tier} label={t(`tiers.${tier}`)}>
+              {tierGpus.map((g) => (
+                <option key={g.id} value={g.id}>
+                  {g.name}
+                </option>
+              ))}
+            </optgroup>
+          );
+        })}
       </select>
     </div>
   );

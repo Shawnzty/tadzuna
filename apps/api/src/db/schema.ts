@@ -54,7 +54,6 @@ export const inquiries = pgTable('inquiries', {
   email: text('email').notNull(),
   phone: text('phone'),
   company: text('company'),
-  machineId: text('machine_id'),
   message: text('message').notNull(),
   locale: text('locale'),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),

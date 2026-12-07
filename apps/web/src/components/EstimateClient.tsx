@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { useTranslations } from 'next-intl';
 import { ModelSelector } from '@/components/ModelSelector';
 import { ResultCard } from '@/components/ResultCard';
 import { Badge } from '@/components/Badge';
@@ -12,6 +13,8 @@ interface EstimateClientProps {
 }
 
 export function EstimateClient({ families }: EstimateClientProps) {
+  const t = useTranslations('estimate');
+  const tc = useTranslations('common');
   const [familyId, setFamilyId] = useState('');
   const [variantId, setVariantId] = useState('');
 
@@ -52,20 +55,20 @@ export function EstimateClient({ families }: EstimateClientProps) {
           <ResultCard
             rows={[
               {
-                label: 'Max context',
+                label: t('maxContext'),
                 value: formatContext(variant.maxContext),
               },
               ...(variant.intelligenceScore != null
                 ? [
                     {
-                      label: 'Intelligence score',
-                      sublabel: '(external)',
+                      label: t('intelligenceScore'),
+                      sublabel: t('external'),
                       value: `${variant.intelligenceScore}`,
                     },
                   ]
                 : []),
               {
-                label: 'Estimated VRAM',
+                label: t('estimatedVram'),
                 value: formatGB(estimation.totalEstimatedGB),
                 prominent: true,
               },
@@ -73,7 +76,7 @@ export function EstimateClient({ families }: EstimateClientProps) {
           />
 
           <p className="text-xs text-gray-400 dark:text-gray-500">
-            Based on 4-bit quantization, 8K context, single-user, NVIDIA GPU.
+            {tc('disclaimer')}
           </p>
         </div>
       )}

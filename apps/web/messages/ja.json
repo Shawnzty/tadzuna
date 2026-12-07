@@ -4,9 +4,7 @@
     "description": "あなたのビジネスを前へ進めるカスタムAI。Tadzunaは、企業向けのAIシステムを設計し、あなたが保有するインフラ上に本番まで届けます。"
   },
   "nav": {
-    "home": "ホーム",
     "estimate": "ローカルLLM",
-    "compatibility": "互換性チェック",
     "contact": "お問い合わせ"
   },
   "home": {
@@ -34,20 +32,32 @@
   },
   "estimate": {
     "title": "必要なVRAMは？",
-    "description": "4-bit量子化、8Kコンテキスト、シングルユーザー、NVIDIA GPUを前提とした推定値です。",
     "back": "戻る",
     "maxContext": "最大コンテキスト",
     "intelligenceScore": "知性スコア",
     "external": "（外部データ）",
     "estimatedVram": "推定VRAM",
-    "disclaimer": "4-bit量子化、8Kコンテキスト、シングルユーザー、NVIDIA GPUを前提。"
+    "checkGpu": "お手持ちのGPUで動く？ 互換性をチェック →"
   },
   "compatibility": {
     "title": "このモデルは動く？",
     "back": "戻る",
     "estimatedNeed": "推定VRAM必要量",
     "availableVram": "利用可能VRAM",
-    "disclaimer": "4-bit量子化、8Kコンテキスト、シングルユーザー、NVIDIA GPUを前提。"
+    "verdict": {
+      "yes": {
+        "label": "動作可能",
+        "description": "このGPUで余裕をもって動作する見込みです。"
+      },
+      "maybe": {
+        "label": "ギリギリ",
+        "description": "余裕が少なめです。設定次第で動作する可能性があります。"
+      },
+      "no": {
+        "label": "動作不可",
+        "description": "このモデルにはVRAMが足りません。"
+      }
+    }
   },
   "contact": {
     "title": "お問い合わせ",
@@ -63,13 +73,28 @@
     "error": "送信に失敗しました。もう一度お試しください。"
   },
   "common": {
-    "back": "戻る",
     "model": "モデル",
     "size": "サイズ",
     "gpu": "GPU",
     "selectModel": "モデルファミリーを選択",
     "selectSize": "サイズを選択",
     "selectModelFirst": "モデルを先に選択",
-    "selectGpu": "GPUを選択"
+    "selectGpu": "GPUを選択",
+    "disclaimer": "4-bit量子化、8Kコンテキスト、シングルユーザー、NVIDIA GPUを前提。",
+    "tiers": {
+      "consumer": "コンシューマー",
+      "professional": "プロフェッショナル",
+      "datacenter": "データセンター"
+    },
+    "badges": {
+      "vision": "画像認識",
+      "tools": "ツール",
+      "thinking": "思考",
+      "audio": "音声"
+    }
+  },
+  "theme": {
+    "toLight": "ライトモードに切り替え",
+    "toDark": "ダークモードに切り替え"
   }
 }

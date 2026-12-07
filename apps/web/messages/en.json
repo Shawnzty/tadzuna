@@ -4,9 +4,7 @@
     "description": "Custom AI that puts your business ahead — built around your data, owned and run by you. Tadzuna designs and ships enterprise AI systems on infrastructure you own."
   },
   "nav": {
-    "home": "Home",
     "estimate": "Local LLM",
-    "compatibility": "Compatibility",
     "contact": "Contact"
   },
   "home": {
@@ -34,20 +32,32 @@
   },
   "estimate": {
     "title": "How much VRAM do I need?",
-    "description": "Estimates based on 4-bit quantization, 8K context, single-user, NVIDIA GPU.",
     "back": "Back",
     "maxContext": "Max context",
     "intelligenceScore": "Intelligence score",
     "external": "(external)",
     "estimatedVram": "Estimated VRAM",
-    "disclaimer": "Based on 4-bit quantization, 8K context, single-user, NVIDIA GPU."
+    "checkGpu": "Will it run on your GPU? Check compatibility →"
   },
   "compatibility": {
     "title": "Can this model run on my GPU?",
     "back": "Back",
     "estimatedNeed": "Estimated VRAM need",
     "availableVram": "Available VRAM",
-    "disclaimer": "Based on 4-bit quantization, 8K context, single-user, NVIDIA GPU."
+    "verdict": {
+      "yes": {
+        "label": "Yes",
+        "description": "This model should run comfortably on this GPU."
+      },
+      "maybe": {
+        "label": "Maybe",
+        "description": "Tight fit. May work with careful configuration."
+      },
+      "no": {
+        "label": "No",
+        "description": "Insufficient VRAM for this model."
+      }
+    }
   },
   "contact": {
     "title": "Contact Us",
@@ -63,13 +73,28 @@
     "error": "Failed to send. Please try again."
   },
   "common": {
-    "back": "Back",
     "model": "Model",
     "size": "Size",
     "gpu": "GPU",
     "selectModel": "Select model family",
     "selectSize": "Select size",
     "selectModelFirst": "Select model first",
-    "selectGpu": "Select GPU"
+    "selectGpu": "Select GPU",
+    "disclaimer": "Based on 4-bit quantization, 8K context, single-user, NVIDIA GPU.",
+    "tiers": {
+      "consumer": "Consumer",
+      "professional": "Professional",
+      "datacenter": "Datacenter"
+    },
+    "badges": {
+      "vision": "Vision",
+      "tools": "Tools",
+      "thinking": "Thinking",
+      "audio": "Audio"
+    }
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
   }
 }

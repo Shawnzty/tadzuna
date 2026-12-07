@@ -3,8 +3,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { EstimateClient } from '@/components/EstimateClient';
 import { MODEL_FAMILIES } from '@tadzuna/shared';
 
-export const revalidate = 3600;
-
 export default async function EstimatePage({
   params,
 }: {
@@ -29,6 +27,13 @@ export default async function EstimatePage({
       </div>
 
       <EstimateClient families={MODEL_FAMILIES} />
+
+      <Link
+        href={`/${locale}/compatibility`}
+        className="mt-10 inline-block text-sm text-leather dark:text-leather-light hover:opacity-80 transition-opacity"
+      >
+        {t('checkGpu')}
+      </Link>
     </div>
   );
 }

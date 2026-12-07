@@ -3,8 +3,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CompatibilityClient } from '@/components/CompatibilityClient';
 import { MODEL_FAMILIES, GPU_PROFILES } from '@tadzuna/shared';
 
-export const revalidate = 3600;
-
 export default async function CompatibilityPage({
   params,
 }: {

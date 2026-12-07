@@ -27,7 +27,6 @@ inquiries.post('/', async (c) => {
   const message = str(body.message);
   const phone = str(body.phone);
   const company = str(body.company);
-  const machineId = str(body.machineId);
   const locale = str(body.locale);
 
   if (!name || !email || !message) {
@@ -45,7 +44,6 @@ inquiries.post('/', async (c) => {
     email,
     phone: phone || undefined,
     company: company || undefined,
-    machineId: machineId || undefined,
     message,
     locale: locale || undefined,
   };
