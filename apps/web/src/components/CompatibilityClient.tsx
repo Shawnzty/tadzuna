@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { useTranslations } from 'next-intl';
 import { ModelSelector } from '@/components/ModelSelector';
 import { GpuSelector } from '@/components/GpuSelector';
 import { ResultCard } from '@/components/ResultCard';
@@ -18,6 +19,8 @@ interface CompatibilityClientProps {
 }
 
 export function CompatibilityClient({ families, gpus }: CompatibilityClientProps) {
+  const t = useTranslations('compatibility');
+  const tc = useTranslations('common');
   const [familyId, setFamilyId] = useState('');
   const [variantId, setVariantId] = useState('');
   const [gpuId, setGpuId] = useState('');
@@ -58,11 +61,11 @@ export function CompatibilityClient({ families, gpus }: CompatibilityClientProps
           <ResultCard
             rows={[
               {
-                label: 'Estimated VRAM need',
+                label: t('estimatedNeed'),
                 value: formatGB(result.estimatedVramGB),
               },
               {
-                label: 'Available VRAM',
+                label: t('availableVram'),
                 value: formatGB(result.availableVramGB),
               },
             ]}
@@ -71,7 +74,7 @@ export function CompatibilityClient({ families, gpus }: CompatibilityClientProps
           <CompatibilityBadge verdict={result.verdict} />
 
           <p className="text-xs text-gray-400 dark:text-gray-500">
-            Based on 4-bit quantization, 8K context, single-user, NVIDIA GPU.
+            {tc('disclaimer')}
           </p>
         </div>
       )}

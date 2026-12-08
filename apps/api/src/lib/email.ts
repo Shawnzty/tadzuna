@@ -1,11 +1,8 @@
-import { MACHINES } from '@tadzuna/shared';
-
 export interface InquiryInput {
   name: string;
   email: string;
   phone?: string;
   company?: string;
-  machineId?: string;
   message: string;
   locale?: string;
 }
@@ -18,12 +15,6 @@ function esc(s: string): string {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-}
-
-function machineLabel(machineId?: string): string {
-  if (!machineId) return '—';
-  const m = MACHINES.find((x) => x.id === machineId);
-  return m ? `${m.name} (${machineId})` : machineId;
 }
 
 /**
@@ -48,7 +39,6 @@ export async function sendInquiryEmail(input: InquiryInput): Promise<boolean> {
     ['Email', input.email],
     ['Phone', input.phone || '—'],
     ['Company', input.company || '—'],
-    ['Machine', machineLabel(input.machineId)],
     ['Locale', input.locale || '—'],
   ];
 

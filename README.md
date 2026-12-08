@@ -1,54 +1,39 @@
 # Tadzuna
 
-Sales-oriented bilingual website for pre-built local LLM inference machines (NVIDIA Tesla V100). Each machine page shows vendor-measured performance and which models it can run.
+Company website for Tadzuna ([tadzuna.com](https://tadzuna.com)), an enterprise custom-AI company: we design AI around a client's data and ship it to production on infrastructure the client owns. The site is trilingual and Japan-first.
 
-## Current scope (V2)
+## Site
 
-- **Machine catalog**: 9 pre-built Tesla V100 machines (entry / mid / flagship tiers, single- and multi-GPU)
-- **Per-machine sales data**: Vendor-measured performance (tokens/sec), "what it can run", value props, badges, warranty/PSE
-- **Competitor comparison**: Market-anchor table (RTX 5060 Ti / 5090 / Applied / Mac Studio) positioning the lineup at 32GB+ VRAM
-- **Bilingual**: Japanese (default, ¥JPY), English ($USD)
-- **VRAM tools**: Estimator and GPU compatibility checker (SEO / free traffic, decoupled from the catalog)
-- **Inquiry form**: Quote request flow (no payment processing)
+| Route | What it is |
+|-------|------------|
+| `/{locale}` | Company front page: tagline, what we believe, three principles, contact CTA |
+| `/{locale}/estimate` | "Local LLM" tool: how much VRAM a model needs (free traffic / SEO) |
+| `/{locale}/compatibility` | Can a given model run on a given NVIDIA GPU? Linked from the estimate page |
+| `/{locale}/contact` | Inquiry form → `POST /inquiries` on the API (no payment processing) |
 
-Market: Japan-first, expanding overseas. Commerce: inquiry-based. Catalog is maintained as TypeScript in `packages/shared/src/data/`.
+Locales: Japanese `ja` (default), English `en`, Chinese `zh`. All UI copy lives in `apps/web/messages/{ja,en,zh}.json`; keep the three files' keys in sync.
 
 ## Tech stack
 
 - **Monorepo**: pnpm workspaces
-- **Frontend (`apps/web`)**: Next.js 16 (App Router, Server Components + ISR), TypeScript, Tailwind CSS v4
-- **Backend (`apps/api`)**: Hono (Node), Drizzle ORM, Postgres, tsx runtime
-- **Shared (`packages/shared`)**: Estimation engine, types, seed data — consumed by both apps
+- **Frontend (`apps/web`)**: Next.js 16 (App Router, Server Components), next-intl, TypeScript, Tailwind CSS v4
+- **Backend (`apps/api`)**: Hono (Node), Drizzle ORM, Postgres, tsx runtime, Resend for inquiry emails
+- **Shared (`packages/shared`)**: VRAM estimation engine, types, model and GPU data — consumed by both apps
 - **Tests**: Vitest
 
 ## Data sources
 
-- **Machine catalog (source of truth)**: [`packages/shared/src/data/products.json`](./packages/shared/src/data/products.json). Edit this file to change prices, specs, copy, or add SKUs — `machines.ts` and `catalog.ts` derive everything from it (see [Editing the catalog](#editing-the-catalog)).
-- **VRAM estimation logic**: Derived from a deep research report analyzing inference memory requirements (weight memory, KV cache, runtime overhead).
-- **Model catalog**: Seed data modeled after Ollama-style catalogs (Llama 3.1/3.2, Qwen 2.5, Gemma 2, DeepSeek, Mistral, Mixtral, Phi 3). Architecture parameters sourced from published model configs.
-- **Intelligence scores**: Based on external leaderboard data (Artificial Analysis style).
-- **GPU profiles**: Common NVIDIA consumer (RTX 30/40/50 series), professional, and datacenter cards.
+- **Model catalog** (`packages/shared/src/data/models.ts`): an Ollama-style subset (Llama 3.1/3.2, Qwen 2.5, Gemma 2, DeepSeek V3/R1, Mistral, Mixtral, Phi 3). Architecture parameters come from published model configs.
+- **GPU profiles** (`packages/shared/src/data/gpus.ts`): common NVIDIA consumer (RTX 30/40/50), professional, and datacenter cards.
+- **Intelligence scores**: approximate, from external leaderboard data (Artificial Analysis style).
+- **VRAM estimation logic**: derived from [deep-research-report.md](./deep-research-report.md).
 
-All data is stored locally as TypeScript seed files. No live scraping or external API calls at runtime.
-
-## Editing the catalog
-
-The machine catalog lives entirely in [`packages/shared/src/data/products.json`](./packages/shared/src/data/products.json):
-
-- **Change a price**: edit `products[].prices.JPY` / `.USD` and the matching `priceLabels`.
-- **Add a SKU**: append an object to `products[]` with a unique `id`/`slug`. A page is generated automatically per locale.
-- **Localized copy**: translatable fields are `{ "ja": ..., "en": ... }` objects; the UI reads `field[locale]`.
-- **Performance**: `products[].performance[]` rows with `tokensPerSec: null` are hidden until measured.
-- **Shared content** (warranty, PSE note, competitor anchors, GPU-platform note): edit once under `shared.*` / `tiers.*` and it applies everywhere.
-- `brand.supportEmail` is set to `info@tadzuna.com` (update if the support address changes).
-
-`machines.ts` / `catalog.ts` only re-shape this JSON into typed exports; no catalog data is hardcoded in `.ts`.
+The web app bundles this data at build time; it makes no external calls at runtime except the contact form's `POST /inquiries`.
 
 ## Estimation assumptions
 
-See [ASSUMPTIONS.md](./ASSUMPTIONS.md) for detailed documentation.
+See [ASSUMPTIONS.md](./ASSUMPTIONS.md) for details. Summary:
 
-Summary:
 - 4-bit weight-only quantization (effective 4.1875 bits per weight)
 - 8K context window
 - Single user (batch size 1)
@@ -57,11 +42,11 @@ Summary:
 
 ## Limitations
 
-- V1 covers NVIDIA discrete GPUs only (no Apple Silicon, AMD, or CPU-only estimation)
+- NVIDIA discrete GPUs only (no Apple Silicon, AMD, or CPU-only estimation), single GPU only
 - No inference speed / latency / throughput estimation
 - No advanced mode (custom quantization, context, concurrency)
 - Seed data is a practical subset, not exhaustive
-- MoE models (DeepSeek V3, Mixtral) use total parameter count for weight memory, which is correct for single-GPU but doesn't account for expert parallelism
+- MoE models (DeepSeek V3, Mixtral) use total parameter count for weight memory, which is correct for a single GPU but doesn't account for expert parallelism
 - Intelligence scores are approximate external benchmarks, not verified
 
 ## Running locally
@@ -70,19 +55,17 @@ Requires Node 20+ and pnpm 10+.
 
 ```bash
 pnpm install
-
-# frontend only (uses bundled seed data when NEXT_PUBLIC_API_URL is unset)
-pnpm dev:web
-
-# backend only (requires DATABASE_URL for DB-backed reads; falls back to bundled data otherwise)
-pnpm dev:api
+pnpm dev:web   # http://localhost:3000
+pnpm dev:api   # http://localhost:4000
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The API runs on `http://localhost:4000`.
-
 Environment:
-- `apps/web/.env.local`: `NEXT_PUBLIC_API_URL=http://localhost:4000`
-- `apps/api/.env`: `DATABASE_URL=postgres://…`, `CORS_ORIGIN=http://localhost:3000`
+
+- `apps/web/.env.local`: `NEXT_PUBLIC_API_URL=http://localhost:4000` — needed only for the contact form.
+- `apps/api/.env`: see `apps/api/.env.example`.
+  - `RESEND_API_KEY` is required for inquiries to be delivered; without it `POST /inquiries` returns 502.
+  - `DATABASE_URL` is optional. Without it, inquiries are emailed but not stored, and `/models` and `/gpus` serve the bundled data.
+  - `CORS_ORIGIN` lists the allowed web origins (comma-separated). Any `https://*.vercel.app` origin is also allowed, for preview deployments.
 
 ## Tests and build
 
@@ -98,7 +81,7 @@ pnpm build:api      # typecheck the API
 ```bash
 pnpm --filter @tadzuna/api db:generate   # create migration from schema
 pnpm --filter @tadzuna/api db:migrate    # apply migrations
-pnpm --filter @tadzuna/api db:seed       # seed from bundled data
+pnpm --filter @tadzuna/api db:seed       # seed model/GPU tables from bundled data
 pnpm --filter @tadzuna/api job:refresh   # run the data refresh job
 ```
 
@@ -106,22 +89,25 @@ pnpm --filter @tadzuna/api job:refresh   # run the data refresh job
 
 ```
 apps/
-  web/                    # Next.js frontend (Server Components + ISR)
-    src/app/              # Pages: /, /estimate, /compatibility
+  web/                    # Next.js frontend
+    messages/             # ja / en / zh UI copy
+    src/app/[locale]/     # Pages: /, /estimate, /compatibility, /contact
     src/components/       # UI components + client islands
-    src/lib/api.ts        # Server-side fetch w/ fallback to bundled data
+    src/i18n/             # next-intl routing and request config
     src/lib/utils.ts      # Formatters
   api/                    # Hono backend
-    src/index.ts          # HTTP entrypoint
-    src/routes/           # /health, /models, /gpus
+    src/index.ts          # HTTP entrypoint (CORS, routes)
+    src/routes/           # /health, /models, /gpus, /inquiries
+    src/lib/email.ts      # Inquiry notification via Resend
     src/db/               # Drizzle schema, client, queries, seed
     src/jobs/             # refresh-data.ts cron job
+    drizzle/              # SQL migrations
 packages/
   shared/                 # @tadzuna/shared
     src/types.ts          # Domain types
-    src/estimation/       # VRAM engine + constants (heart of product)
-    src/data/             # Bundled seed data (models, GPUs)
-    src/lookups.ts        # Helper lookups on seed arrays
+    src/estimation/       # VRAM engine + constants
+    src/data/             # Bundled model and GPU data
+    src/lookups.ts        # Lookups by id
 ```
 
 ## Deployment

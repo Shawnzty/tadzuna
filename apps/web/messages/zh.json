@@ -4,9 +4,7 @@
     "description": "让你的业务领先一步的定制 AI——围绕你的数据打造，由你拥有运行。Tadzuna 为企业设计并交付 AI 系统，部署在你自有的基础设施上。"
   },
   "nav": {
-    "home": "首页",
     "estimate": "本地部署LLM",
-    "compatibility": "兼容性",
     "contact": "联系我们"
   },
   "home": {
@@ -34,20 +32,32 @@
   },
   "estimate": {
     "title": "我需要多少显存？",
-    "description": "基于 4-bit 量化、8K 上下文、单用户、NVIDIA GPU 的估算。",
     "back": "返回",
     "maxContext": "最大上下文",
     "intelligenceScore": "智能分数",
     "external": "（外部数据）",
     "estimatedVram": "预估显存",
-    "disclaimer": "基于 4-bit 量化、8K 上下文、单用户、NVIDIA GPU。"
+    "checkGpu": "能在你的 GPU 上跑吗？查看兼容性 →"
   },
   "compatibility": {
     "title": "这个模型能在我的 GPU 上跑吗？",
     "back": "返回",
     "estimatedNeed": "预估显存需求",
     "availableVram": "可用显存",
-    "disclaimer": "基于 4-bit 量化、8K 上下文、单用户、NVIDIA GPU。"
+    "verdict": {
+      "yes": {
+        "label": "可以",
+        "description": "这个模型应该能在这块 GPU 上流畅运行。"
+      },
+      "maybe": {
+        "label": "勉强",
+        "description": "显存比较紧张，仔细调整配置后或许可以运行。"
+      },
+      "no": {
+        "label": "不行",
+        "description": "显存不足，无法运行这个模型。"
+      }
+    }
   },
   "contact": {
     "title": "联系我们",
@@ -63,13 +73,28 @@
     "error": "发送失败，请重试。"
   },
   "common": {
-    "back": "返回",
     "model": "模型",
     "size": "规模",
     "gpu": "GPU",
     "selectModel": "选择模型系列",
     "selectSize": "选择规模",
     "selectModelFirst": "请先选择模型",
-    "selectGpu": "选择 GPU"
+    "selectGpu": "选择 GPU",
+    "disclaimer": "基于 4-bit 量化、8K 上下文、单用户、NVIDIA GPU。",
+    "tiers": {
+      "consumer": "消费级",
+      "professional": "专业级",
+      "datacenter": "数据中心"
+    },
+    "badges": {
+      "vision": "视觉",
+      "tools": "工具",
+      "thinking": "思考",
+      "audio": "音频"
+    }
+  },
+  "theme": {
+    "toLight": "切换到浅色模式",
+    "toDark": "切换到深色模式"
   }
 }

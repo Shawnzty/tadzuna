@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import type { ModelFamily, ModelVariant } from '@tadzuna/shared';
 
 interface ModelSelectorProps {
@@ -17,6 +18,7 @@ export function ModelSelector({
   onFamilyChange,
   onVariantChange,
 }: ModelSelectorProps) {
+  const t = useTranslations('common');
   const variants = selectedFamilyId
     ? families.find((f) => f.id === selectedFamilyId)?.variants ?? []
     : [];
@@ -28,7 +30,7 @@ export function ModelSelector({
           htmlFor="model-family"
           className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider"
         >
-          Model
+          {t('model')}
         </label>
         <select
           id="model-family"
@@ -43,7 +45,7 @@ export function ModelSelector({
             focus:outline-none focus:ring-2 focus:ring-leather/40 focus:border-leather
             transition-all duration-150"
         >
-          <option value="">Select model family</option>
+          <option value="">{t('selectModel')}</option>
           {families.map((f) => (
             <option key={f.id} value={f.id}>
               {f.name}
@@ -57,7 +59,7 @@ export function ModelSelector({
           htmlFor="model-size"
           className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider"
         >
-          Size
+          {t('size')}
         </label>
         <select
           id="model-size"
@@ -72,7 +74,7 @@ export function ModelSelector({
             transition-all duration-150"
         >
           <option value="">
-            {selectedFamilyId ? 'Select size' : 'Select model first'}
+            {selectedFamilyId ? t('selectSize') : t('selectModelFirst')}
           </option>
           {variants.map((v: ModelVariant) => (
             <option key={v.id} value={v.id}>

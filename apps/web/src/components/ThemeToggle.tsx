@@ -1,9 +1,11 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useTheme } from './ThemeProvider';
 
 export function ThemeToggle() {
   const { theme, toggle } = useTheme();
+  const t = useTranslations('theme');
 
   return (
     <button
@@ -11,7 +13,7 @@ export function ThemeToggle() {
       className="relative h-8 w-8 rounded-lg flex items-center justify-center
         text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100
         hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-150"
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      aria-label={theme === 'dark' ? t('toLight') : t('toDark')}
     >
       {theme === 'dark' ? (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

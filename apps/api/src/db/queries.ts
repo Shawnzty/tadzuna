@@ -64,7 +64,6 @@ export async function saveInquiry(input: InquiryInput): Promise<boolean> {
     email: input.email,
     phone: input.phone ?? null,
     company: input.company ?? null,
-    machineId: input.machineId ?? null,
     message: input.message,
     locale: input.locale ?? null,
   });
