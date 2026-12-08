@@ -1,8 +1,9 @@
 """Builds apps/web/public/models/horse-rider.glb for the homepage hero.
 
 Quaternius' horse ridden by Quaternius' man, in one clip per armature:
-gallop in -> the rider takes up the reins and the horse collects into a
-canter -> plants its hind legs and rears -> lands -> departs at a gallop.
+gallop in -> the rider takes up the reins, the horse brakes in one stride,
+plants its hind legs and rears straight from the gallop -> lands -> departs,
+accelerating from a canter back into the gallop.
 Empties named Tack_* ride on the horse's bones (horseScene.ts draws the
 bridle, saddle and reins through them), and an empty named Progress carries
 the distance the horse has travelled.
@@ -10,8 +11,9 @@ the distance the horse has travelled.
 The horse is animated from how horses move, not from the model's game loop:
 
 - Footfalls: a transverse gallop on the right lead (LH, RH, LF, RF, then one
-  suspension) that collects into a canter (LH, RH+LF, RF). Stride frequency
-  times stride length is the ground speed, so legs and speed always agree.
+  suspension); after the rear, a canter (LH, RH+LF, RF) that opens out into
+  the gallop. Stride frequency times stride length is the ground speed, so
+  legs and speed always agree.
 - Every stance hoof stays put on the ground while the body passes over it:
   the clip is in place, and Progress says how far the ground has moved. The
   legs reach their hooves by analytic IK: two bones in front, the trunk
@@ -101,16 +103,11 @@ def mix(g):
 
 
 # ---- timeline (seconds) --------------------------------------------------------
-T_PULL = 2 * P          # rider takes up the reins; the gallop starts to collect
-COLLECT = 0.7           # how long the gallop takes to shorten into a canter
-PLANT_PHASE = 4.0       # stride phase at which the hind legs plant for the rear
+T_PULL = 2 * P          # rider takes up the reins; the horse brakes through one last stride
+PLANT_PHASE = 3.0       # stride phase at which the hind legs plant for the rear (LH lands)
 PITCH = 46              # degrees at the top of the rear
 DT = 1 / 960
 T0 = -6 * P             # pre-roll, so everything is in its steady state at t = 0
-
-
-def g_in(t):
-    return ease(T_PULL, T_PULL + COLLECT, t)
 
 
 def integrate(t0, phi0, gfun, stop):
@@ -124,12 +121,12 @@ def integrate(t0, phi0, gfun, stop):
     return ts, ph
 
 
-ts1, ph1 = integrate(T0, -6.0, g_in, lambda t, phi: phi >= PLANT_PHASE + 0.5)
+ts1, ph1 = integrate(T0, -6.0, lambda t: 0.0, lambda t, phi: phi >= PLANT_PHASE + 0.5)
 T_PLANT = ts1[bisect.bisect_left(ph1, PLANT_PHASE)]
 T_UP0 = T_PLANT + 0.05      # forehand leaves the ground
-T_PEAK = T_UP0 + 0.5        # top of the rear
-T_HOLD = T_PEAK + 0.65      # hangs there, striking out with the forelegs
-T_LAND = T_HOLD + 0.42      # left fore touches down
+T_PEAK = T_UP0 + 0.42       # top of the rear
+T_HOLD = T_PEAK + 0.3       # hangs there, striking out with the forelegs
+T_LAND = T_HOLD + 0.38      # left fore touches down
 T_GO = T_LAND + 0.05        # right fore down; the departure gallop starts
 DEPART = 1.15               # canter -> gallop
 GO_PHASE = 0.5              # canter phase at T_GO: RF lands, RH and LF are down, LH about to lift
@@ -156,16 +153,17 @@ def phase_at(ts, ph, t):
 
 def gait_at(t):
     """Blended gait parameters and the gait blend itself (0 gallop .. 1 canter)."""
-    g = g_in(t) if t < T_GO else g_out(t)
+    g = 0.0 if t < T_GO else g_out(t)
     return mix(g), g
 
 
-# Ground speed: stride length x frequency, braking into the plant, zero
-# through the rear, building again from the landing.
+# Ground speed: stride length x frequency, braking hard through the last
+# stride into the plant, zero through the rear, building again from the
+# landing.
 def speed(t):
     gm, _ = gait_at(t)
     if t < T_LAND - 0.05:
-        return gm['stride'] * gm['f'] * (1 - smooth(T_PLANT - 0.25, T_PLANT + 0.2, t))
+        return gm['stride'] * gm['f'] * (1 - smooth(T_PULL, T_PLANT + 0.18, t))
     g0 = mix(g_out(T_GO))
     v = gm['stride'] * gm['f'] if t >= T_GO else g0['stride'] * g0['f']
     return v * smooth(T_LAND - 0.05, T_GO + 0.35, t)
@@ -229,7 +227,7 @@ def planted_at(c, leg):
     return dist(t) + reach(leg, t)
 
 
-gen1 = generate(ts1, ph1, g_in, T0, T_PLANT - 1e-6)
+gen1 = generate(ts1, ph1, lambda t: 0.0, T0, T_PLANT - 1e-6)
 gen2 = generate(ts2, ph2, g_out, T_GO, T_EXT)
 D_REAR = dist(T_PLANT + 0.5)
 WINS = {}
@@ -583,7 +581,7 @@ def body_delta(t):
 # and striking again, and at the end reaching down for the ground. Angles are
 # in the trunk's frame (deg): `arm` swings the forearm forward from the trunk's
 # down axis, `knee` folds the cannon back from the forearm.
-PAW_HZ = 1.9
+PAW_HZ = 2.3
 PAW_KEYS = ((0.0, 38, 132),  # tucked
             (0.3, 66, 34),   # strike
             (0.55, 22, 58),  # drop
@@ -607,7 +605,7 @@ def paw_cycle(u):
 def fold_target(leg, t, S, fwd, up):
     """Fetlock and hoof angle of a foreleg in the air through the rear."""
     arm, knee = paw_cycle(PAW_HZ * (t - T_UP0) + (0.75 if leg == 'LF' else 0.25))
-    w_in = smooth(T_UP0 + 0.1, T_UP0 + 0.4, t)
+    w_in = smooth(T_UP0 + 0.05, T_UP0 + 0.3, t)
     w_out = smooth(T_HOLD - 0.05, T_LAND - 0.08, t)
     arm = lerp(lerp(PAW_TUCK[0], arm, w_in), PAW_REACH[0], w_out)
     knee = lerp(lerp(PAW_TUCK[1], knee, w_in), PAW_REACH[1], w_out)

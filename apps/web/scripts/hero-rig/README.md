@@ -11,7 +11,7 @@ What the script does:
 
 1. Seats the man on the horse's back.
 2. Animates the horse procedurally, from how horses move:
-   - The horse gallops in on a transverse gallop with the right lead, collects into a canter when the rider takes up the reins, plants its hind legs and rears, lands, and departs at a gallop.
+   - The horse gallops in on a transverse gallop with the right lead. When the rider takes up the reins it brakes through one last stride, plants its hind legs and rears straight from the gallop, striking out with its forelegs. It lands and departs, a canter opening out into the gallop.
    - Each foot stays planted while it bears weight, and the legs reach the hooves by IK.
    - The trunk, neck and tail follow from the leg loads.
 

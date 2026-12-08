@@ -109,7 +109,7 @@ const PALETTE = {
 
 // Markers in the baked clip (seconds); they must match what
 // scripts/hero-rig/build_rig.py prints.
-const CLIP = { pull: 0.833, up: 1.86, peak: 2.36, hold: 3.01, land: 3.43 };
+const CLIP = { pull: 0.833, up: 1.3, peak: 1.72, hold: 2.02, land: 2.4 };
 
 // Times below are "ride time" v: clip time, extended at both ends by
 // repeating the clip's first and last gallop strides, so the approach and the
@@ -117,7 +117,7 @@ const CLIP = { pull: 0.833, up: 1.86, peak: 2.36, hold: 3.01, land: 3.43 };
 
 /** Playback rate: the top of the rear hangs in slow motion. */
 const clipRate = (v: number) =>
-  1 - 0.4 * smooth(CLIP.up + 0.15, CLIP.peak, v) * (1 - smooth(CLIP.hold, CLIP.land - 0.1, v));
+  1 - 0.25 * smooth(CLIP.up + 0.15, CLIP.peak, v) * (1 - smooth(CLIP.hold, CLIP.land - 0.1, v));
 
 /** How hard the reins are drawn: 0 slack .. 1 taut. */
 const reinTension = (v: number) =>
@@ -1774,7 +1774,10 @@ export async function createHorseHero(opts: HorseHeroOptions): Promise<HorseHero
         sparks.emit(tmp, (rand() - 0.5) * 0.8, 0.3 + rand() * 0.9, (rand() - 0.5) * 0.8, 0.4 + rand() * 0.6, 0.025 + rand() * 0.03, PALETTE.rein, 0.9, 0.1);
       }
       // Dust where the hooves strike: a puff as each one comes down (a burst
-      // when the forehand lands from the rear), clods flung back as it pushes off.
+      // where the hinds dig in for the rear, thrown forward by the horse's
+      // momentum, and where the forehand lands), clods flung back as it pushes off.
+      const dig = smooth(CLIP.up - 0.14, CLIP.up - 0.08, v) * (1 - smooth(CLIP.up + 0.06, CLIP.up + 0.12, v));
+      const burst = Math.max(landing, dig);
       for (let h = 0; h < 4; h++) {
         rig.hooves[h].getWorldPosition(tmp);
         const was = hoofDown[h];
@@ -1782,15 +1785,16 @@ export async function createHorseHero(opts: HorseHeroOptions): Promise<HorseHero
         hoofDown[h] = down;
         if (down === was) continue;
         if (down) {
-          const n = Math.round(8 + speed * 0.5 + 26 * landing);
+          const n = Math.round(8 + speed * 0.5 + 26 * burst);
+          const thrown = speed * 0.08 + 1.6 * dig;
           for (let i = 0; i < n; i++) {
             const a = rand() * Math.PI * 2;
-            const r = 0.35 + rand() * (1 + 1.6 * landing);
+            const r = 0.35 + rand() * (1 + 1.6 * burst);
             sparks.emit(
               tmp,
-              Math.cos(a) * r + tp.hx * speed * 0.08,
-              0.25 + rand() * (0.7 + 1.2 * landing),
-              Math.sin(a) * r + tp.hz * speed * 0.08,
+              Math.cos(a) * r + tp.hx * thrown,
+              0.25 + rand() * (0.7 + 1.2 * burst),
+              Math.sin(a) * r + tp.hz * thrown,
               0.6 + rand() * 0.7,
               0.05 + rand() * 0.07,
               PALETTE.dust,
