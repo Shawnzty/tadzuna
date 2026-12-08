@@ -8,7 +8,7 @@
     "contact": "联系我们"
   },
   "home": {
-    "tagline": "驾驭 AI，赢得先机。",
+    "tagline": "<rein>驾驭</rein> AI，赢得先机。",
     "intro": "让你的业务领先一步的定制 AI——围绕你的数据打造，由你拥有、由你运行。",
     "cta": "联系我们",
     "beliefTitle": "为你的业务而造的 AI，而非租自别人云端的 AI。",
@@ -28,7 +28,9 @@
       }
     },
     "closingTitle": "准备好驾驭你的 AI 了吗？",
-    "closingCta": "联系我们"
+    "closingCta": "联系我们",
+    "scroll": "向下滚动",
+    "replay": "重播"
   },
   "estimate": {
     "title": "我需要多少显存？",

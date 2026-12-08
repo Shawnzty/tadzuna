@@ -6,7 +6,7 @@ Company website for Tadzuna ([tadzuna.com](https://tadzuna.com)), an enterprise 
 
 | Route | What it is |
 |-------|------------|
-| `/{locale}` | Company front page: tagline, what we believe, three principles, contact CTA |
+| `/{locale}` | Company front page: animated hero (a rider reining in a particle horse), what we believe, three principles, contact CTA |
 | `/{locale}/estimate` | "Local LLM" tool: how much VRAM a model needs (free traffic / SEO) |
 | `/{locale}/compatibility` | Can a given model run on a given NVIDIA GPU? Linked from the estimate page |
 | `/{locale}/contact` | Inquiry form → `POST /inquiries` on the API (no payment processing) |
@@ -16,7 +16,7 @@ Locales: Japanese `ja` (default), English `en`, Chinese `zh`. All UI copy lives 
 ## Tech stack
 
 - **Monorepo**: pnpm workspaces
-- **Frontend (`apps/web`)**: Next.js 16 (App Router, Server Components), next-intl, TypeScript, Tailwind CSS v4
+- **Frontend (`apps/web`)**: Next.js 16 (App Router, Server Components), next-intl, TypeScript, Tailwind CSS v4, three.js (homepage hero)
 - **Backend (`apps/api`)**: Hono (Node), Drizzle ORM, Postgres, tsx runtime, Resend for inquiry emails
 - **Shared (`packages/shared`)**: VRAM estimation engine, types, model and GPU data — consumed by both apps
 - **Tests**: Vitest
@@ -27,6 +27,7 @@ Locales: Japanese `ja` (default), English `en`, Chinese `zh`. All UI copy lives 
 - **GPU profiles** (`packages/shared/src/data/gpus.ts`): common NVIDIA consumer (RTX 30/40/50), professional, and datacenter cards.
 - **Intelligence scores**: approximate, from external leaderboard data (Artificial Analysis style).
 - **VRAM estimation logic**: derived from [deep-research-report.md](./deep-research-report.md).
+- **Hero model** (`apps/web/public/models/horse-rider.glb`): Quaternius' Horse and Man (CC0), rigged and animated in Blender by [`apps/web/scripts/hero-rig`](./apps/web/scripts/hero-rig/README.md).
 
 The web app bundles this data at build time; it makes no external calls at runtime except the contact form's `POST /inquiries`.
 
@@ -91,8 +92,11 @@ pnpm --filter @tadzuna/api job:refresh   # run the data refresh job
 apps/
   web/                    # Next.js frontend
     messages/             # ja / en / zh UI copy
+    public/models/        # Hero horse + rider (glTF)
+    scripts/hero-rig/     # Blender script that builds the hero model
     src/app/[locale]/     # Pages: /, /estimate, /compatibility, /contact
     src/components/       # UI components + client islands
+    src/components/hero/  # Homepage hero: three.js particle scene
     src/i18n/             # next-intl routing and request config
     src/lib/utils.ts      # Formatters
   api/                    # Hono backend
