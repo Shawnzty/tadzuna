@@ -8,7 +8,7 @@
     "contact": "お問い合わせ"
   },
   "home": {
-    "tagline": "AIの手綱を握り、一歩先へ。",
+    "tagline": "AIの<rein>手綱</rein>を握り、一歩先へ。",
     "intro": "あなたのビジネスを前へ進めるカスタムAI——あなたのデータに合わせて作り、あなたが保有し、運用する。",
     "cta": "お問い合わせ",
     "beliefTitle": "他社のクラウドではなく、あなたのビジネスのためのAIを。",
@@ -28,7 +28,9 @@
       }
     },
     "closingTitle": "AIの手綱を、握りませんか。",
-    "closingCta": "お問い合わせ"
+    "closingCta": "お問い合わせ",
+    "scroll": "スクロール",
+    "replay": "もう一度見る"
   },
   "estimate": {
     "title": "必要なVRAMは？",

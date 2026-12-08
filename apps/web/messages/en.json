@@ -8,7 +8,7 @@
     "contact": "Contact"
   },
   "home": {
-    "tagline": "Take the reins of AI. Pull ahead.",
+    "tagline": "Take the <rein>reins</rein> of AI. Pull ahead.",
     "intro": "Custom AI that puts your business ahead — built around your data, owned and run by you.",
     "cta": "Get in touch",
     "beliefTitle": "AI built for your business — not rented from someone else's cloud.",
@@ -28,7 +28,9 @@
       }
     },
     "closingTitle": "Ready to take the reins?",
-    "closingCta": "Get in touch"
+    "closingCta": "Get in touch",
+    "scroll": "Scroll",
+    "replay": "Replay"
   },
   "estimate": {
     "title": "How much VRAM do I need?",
