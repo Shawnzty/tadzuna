@@ -1,18 +1,8 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
-  --color-ink: #101010;
   --color-leather: #7A4E2A;
   --color-leather-light: #C79A6A;
-}
-
-:root {
-  --logo-leather: #7A4E2A;
-}
-.dark {
-  --logo-leather: #C79A6A;
 }
 
 /* Break Japanese text at phrase boundaries instead of mid-word. */

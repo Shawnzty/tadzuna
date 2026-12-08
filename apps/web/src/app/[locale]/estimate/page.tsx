@@ -17,11 +17,11 @@ export default async function EstimatePage({
       <div className="mb-10">
         <Link
           href={`/${locale}`}
-          className="text-sm text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+          className="text-sm text-gray-500 hover:text-gray-300 transition-colors"
         >
           &larr; {t('back')}
         </Link>
-        <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mt-4">
+        <h1 className="text-xl font-semibold text-gray-100 mt-4">
           {t('title')}
         </h1>
       </div>
@@ -30,7 +30,7 @@ export default async function EstimatePage({
 
       <Link
         href={`/${locale}/compatibility`}
-        className="mt-10 inline-block text-sm text-leather dark:text-leather-light hover:opacity-80 transition-opacity"
+        className="mt-10 inline-block text-sm text-leather-light hover:opacity-80 transition-opacity"
       >
         {t('checkGpu')}
       </Link>

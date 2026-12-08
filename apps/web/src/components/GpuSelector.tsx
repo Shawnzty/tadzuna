@@ -18,7 +18,7 @@ export function GpuSelector({ gpus, selectedGpuId, onGpuChange }: GpuSelectorPro
     <div>
       <label
         htmlFor="gpu-select"
-        className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider"
+        className="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider"
       >
         {t('gpu')}
       </label>
@@ -26,8 +26,8 @@ export function GpuSelector({ gpus, selectedGpuId, onGpuChange }: GpuSelectorPro
         id="gpu-select"
         value={selectedGpuId}
         onChange={(e) => onGpuChange(e.target.value)}
-        className="w-full h-11 px-4 rounded-xl border border-gray-200 dark:border-gray-700
-          bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100
+        className="w-full h-11 px-4 rounded-xl border border-gray-700
+          bg-gray-900 text-gray-100
           text-[15px] appearance-none cursor-pointer
           focus:outline-none focus:ring-2 focus:ring-leather/40 focus:border-leather
           transition-all duration-150"
