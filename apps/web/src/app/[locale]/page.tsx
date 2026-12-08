@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { HeroIntro } from '@/components/hero/HeroIntro';
 import { Reveal } from '@/components/Reveal';
 
-const PRINCIPLES = ['custom', 'owned', 'delivered'] as const;
+const PRINCIPLES = ['custom', 'secure', 'value'] as const;
 const DISPLAY = { fontFamily: 'var(--font-quicksand), sans-serif' };
 
 export default async function HomePage({
