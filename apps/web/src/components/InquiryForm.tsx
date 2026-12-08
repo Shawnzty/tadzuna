@@ -40,21 +40,21 @@ export function InquiryForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-2xl border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/30 p-6 text-center">
-        <p className="text-green-700 dark:text-green-300">{t('success')}</p>
+      <div className="rounded-2xl border border-green-800 bg-green-950/30 p-6 text-center">
+        <p className="text-green-300">{t('success')}</p>
       </div>
     );
   }
 
   const inputClass =
-    'w-full h-11 px-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 text-[15px] focus:outline-none focus:ring-2 focus:ring-leather/40 focus:border-leather transition-all duration-150';
+    'w-full h-11 px-4 rounded-xl border border-gray-700 bg-gray-900 text-gray-100 text-[15px] focus:outline-none focus:ring-2 focus:ring-leather/40 focus:border-leather transition-all duration-150';
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
 
       <div>
-        <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+        <label className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider">
           {t('name')} *
         </label>
         <input
@@ -67,7 +67,7 @@ export function InquiryForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+        <label className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider">
           {t('email')} *
         </label>
         <input
@@ -81,7 +81,7 @@ export function InquiryForm() {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider">
             {t('phone')}
           </label>
           <input
@@ -92,7 +92,7 @@ export function InquiryForm() {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider">
             {t('company')}
           </label>
           <input
@@ -105,7 +105,7 @@ export function InquiryForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+        <label className="block text-xs font-medium text-gray-400 mb-1.5 uppercase tracking-wider">
           {t('message')} *
         </label>
         <textarea

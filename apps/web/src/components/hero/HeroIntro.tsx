@@ -160,7 +160,7 @@ export function HeroIntro({ locale, tagline, intro, cta, scrollLabel, replayLabe
       )}
 
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-gray-50 dark:to-gray-950"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-gray-950"
         aria-hidden="true"
       />
 

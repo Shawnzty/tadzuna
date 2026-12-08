@@ -73,7 +73,7 @@ export function CompatibilityClient({ families, gpus }: CompatibilityClientProps
 
           <CompatibilityBadge verdict={result.verdict} />
 
-          <p className="text-xs text-gray-400 dark:text-gray-500">
+          <p className="text-xs text-gray-500">
             {tc('disclaimer')}
           </p>
         </div>

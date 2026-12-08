@@ -75,7 +75,7 @@ export function EstimateClient({ families }: EstimateClientProps) {
             ]}
           />
 
-          <p className="text-xs text-gray-400 dark:text-gray-500">
+          <p className="text-xs text-gray-500">
             {tc('disclaimer')}
           </p>
         </div>

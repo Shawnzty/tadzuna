@@ -13,7 +13,7 @@ export function Badge({ type }: { type: ModelTypeBadge }) {
 
   return (
     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg
-      bg-gray-100 dark:bg-gray-800 text-xs font-medium text-gray-600 dark:text-gray-300">
+      bg-gray-800 text-xs font-medium text-gray-300">
       <span className="text-[11px]">{BADGE_ICONS[type]}</span>
       {t(type)}
     </span>

@@ -28,7 +28,7 @@ export function ModelSelector({
       <div>
         <label
           htmlFor="model-family"
-          className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider"
+          className="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider"
         >
           {t('model')}
         </label>
@@ -39,8 +39,8 @@ export function ModelSelector({
             onFamilyChange(e.target.value);
             onVariantChange('');
           }}
-          className="w-full h-11 px-4 rounded-xl border border-gray-200 dark:border-gray-700
-            bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100
+          className="w-full h-11 px-4 rounded-xl border border-gray-700
+            bg-gray-900 text-gray-100
             text-[15px] appearance-none cursor-pointer
             focus:outline-none focus:ring-2 focus:ring-leather/40 focus:border-leather
             transition-all duration-150"
@@ -57,7 +57,7 @@ export function ModelSelector({
       <div>
         <label
           htmlFor="model-size"
-          className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-2 uppercase tracking-wider"
+          className="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider"
         >
           {t('size')}
         </label>
@@ -66,8 +66,8 @@ export function ModelSelector({
           value={selectedVariantId}
           onChange={(e) => onVariantChange(e.target.value)}
           disabled={!selectedFamilyId}
-          className="w-full h-11 px-4 rounded-xl border border-gray-200 dark:border-gray-700
-            bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100
+          className="w-full h-11 px-4 rounded-xl border border-gray-700
+            bg-gray-900 text-gray-100
             text-[15px] appearance-none cursor-pointer
             disabled:opacity-40 disabled:cursor-not-allowed
             focus:outline-none focus:ring-2 focus:ring-leather/40 focus:border-leather
