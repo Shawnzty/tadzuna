@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tadzuna — Take the reins of AI",
-    "description": "Custom AI that puts your business ahead — built around your data, owned and run by you. Tadzuna designs and ships enterprise AI systems on infrastructure you own."
+    "description": "Custom AI for your company. Tadzuna builds and runs enterprise AI systems on AWS, with your data kept in Japan and security handled by us."
   },
   "nav": {
     "estimate": "Local LLM",
@@ -9,22 +9,22 @@
   },
   "home": {
     "tagline": "Take the <rein>reins</rein> of AI. Pull ahead.",
-    "intro": "Custom AI that puts your business ahead — built around your data, owned and run by you.",
+    "intro": "AI made to measure for your company. We take care of security — and it costs less than you think.",
     "cta": "Get in touch",
-    "beliefTitle": "AI built for your business — not rented from someone else's cloud.",
-    "beliefBody": "We design and build AI around your data, your stack, and your goals — then ship it all the way to production on infrastructure you own. Not a rented API. Not slideware. Systems that are truly yours.",
+    "beliefTitle": "You hold the reins. We handle the rest.",
+    "beliefBody": "You decide what AI should do for your business. We take care of everything else: choosing the right models, building the whole system on AWS, and connecting it to the tools you already use. After launch, we keep it running, keep it secure, and keep costs in check. No AI team required.",
     "principles": {
       "custom": {
-        "title": "Built around you",
-        "body": "Tailored to your data, workflows, and constraints — not a one-size-fits-all API."
+        "title": "Made for you",
+        "body": "Built from your data and workflows into AI you'll actually use — not another generic chatbot."
       },
-      "owned": {
-        "title": "Owned, not rented",
-        "body": "Deployed on infrastructure you own. Your models, your data — no lock-in, no meter."
+      "secure": {
+        "title": "Security, handled",
+        "body": "Built on AWS, with your data kept in Japan and never used to train models. We run and protect it for you."
       },
-      "delivered": {
-        "title": "Shipped to production",
-        "body": "From prototype to production, we deliver working systems — backed by the chops to build the hardware too."
+      "value": {
+        "title": "Spend less",
+        "body": "No team to hire, no hardware to buy. Each task gets the model that fits it best, at the best price."
       }
     },
     "closingTitle": "Ready to take the reins?",
